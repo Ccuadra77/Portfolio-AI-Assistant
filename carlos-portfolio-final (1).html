@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carlos Cuadra - Creative Sports Leader & Innovator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f7f7f5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            font-weight: 400;
+            color: #1a1a1a;
+        }
+
+        .chat-container {
+            background: #ffffff;
+            border: 1px solid #e5e5e0;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 900px;
+            height: 700px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: #cd7f32;
+            color: #ffffff;
+            padding: 24px;
+            border-bottom: 1px solid #b8722c;
+        }
+
+        .chat-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            letter-spacing: -0.025em;
+        }
+
+        .chat-header p {
+            opacity: 0.9;
+            font-size: 0.875rem;
+            font-weight: 400;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8125rem;
+            opacity: 0.9;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 0.7;
+                transform: scale(1.1);
+            }
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            background: #ffffff;
+        }
+
+        .message {
+            max-width: 85%;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.bot {
+            align-self: flex-start;
+        }
+
+        .message.user {
+            align-self: flex-end;
+        }
+
+        .message-bubble {
+            padding: 16px 20px;
+            border-radius: 18px;
+            font-size: 0.9375rem;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        .message.bot .message-bubble {
+            background: #f4f4f2;
+            border: 1px solid #e8e8e5;
+            color: #1a1a1a;
+            border-bottom-left-radius: 6px;
+        }
+
+        .message.user .message-bubble {
+            background: #cd7f32;
+            color: #ffffff;
+            border-bottom-right-radius: 6px;
+        }
+
+        .suggested-questions {
+            padding: 0 24px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: flex-start;
+            border-bottom: 1px solid #f0f0ed;
+        }
+
+        .suggestion-btn {
+            background: #ffffff;
+            border: 1px solid #d4d4d0;
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 0.8125rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #525247;
+            font-weight: 400;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .suggestion-btn:hover {
+            background: #f8f8f6;
+            border-color: #cd7f32;
+            color: #cd7f32;
+        }
+
+        .suggestion-btn:active {
+            background: #cd7f32;
+            color: #ffffff;
+            transform: scale(0.98);
+        }
+
+        .connect-section {
+            padding: 20px 24px;
+            border-top: 1px solid #f0f0ed;
+            background: #fafaf9;
+            text-align: center;
+        }
+
+        .connect-btn {
+            background: #cd7f32;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .connect-btn:hover {
+            background: #b8722c;
+        }
+
+        .connect-btn:active {
+            transform: scale(0.98);
+        }
+
+        .connect-btn:focus-visible {
+            outline: 2px solid #cd7f32;
+            outline-offset: 2px;
+        }
+
+        .connect-text {
+            color: #525247;
+            font-size: 0.875rem;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .chat-input-container {
+            padding: 20px 24px 24px;
+            border-top: 1px solid #f0f0ed;
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+            background: #ffffff;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #d4d4d0;
+            border-radius: 24px;
+            font-size: 0.9375rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            background: #ffffff;
+            resize: none;
+            max-height: 120px;
+            min-height: 44px;
+        }
+
+        .chat-input:focus {
+            border-color: #cd7f32;
+            outline: 2px solid rgba(205, 127, 50, 0.1);
+            outline-offset: -1px;
+        }
+
+        .send-btn {
+            background: #cd7f32;
+            color: #ffffff;
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            font-size: 1.125rem;
+            flex-shrink: 0;
+        }
+
+        .send-btn:hover {
+            background: #b8722c;
+        }
+
+        .send-btn:active {
+            transform: scale(0.95);
+        }
+
+        .send-btn:disabled {
+            background: #d4d4d0;
+            cursor: not-allowed;
+        }
+
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            color: #78716c;
+            font-style: italic;
+            margin: 12px 24px;
+            font-size: 0.8125rem;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 3px;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: #78716c;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+                opacity: 0.4;
+            }
+            30% {
+                transform: translateY(-8px);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 16px;
+            }
+            
+            .chat-container {
+                height: 100vh;
+                max-height: 100vh;
+                border-radius: 0;
+                border: none;
+            }
+            
+            .chat-header {
+                padding: 20px;
+            }
+            
+            .chat-header h1 {
+                font-size: 1.25rem;
+            }
+            
+            .chat-messages {
+                padding: 20px;
+            }
+            
+            .message {
+                max-width: 90%;
+            }
+            
+            .suggestion-btn {
+                font-size: 0.75rem;
+                padding: 6px 12px;
+            }
+
+            .chat-input-container {
+                padding: 16px 20px 20px;
+            }
+
+            .connect-section {
+                padding: 16px 20px;
+            }
+        }
+
+        /* Subtle scrollbar styling */
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #d4d4d0;
+            border-radius: 3px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: #b8b8b3;
+        }
+
+        /* Focus states for accessibility */
+        .suggestion-btn:focus-visible {
+            outline: 2px solid #cd7f32;
+            outline-offset: 2px;
+        }
+
+        .send-btn:focus-visible {
+            outline: 2px solid #cd7f32;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="chat-header-content">
+                <div>
+                    <h1>Carlos Cuadra</h1>
+                    <p>Creative Sports Leader & Community Builder & Innovation Catalyst</p>
+                </div>
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span>Available</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                <div class="message-bubble">
+                    Hey there! I'm thrilled you're here to learn about Carlos's journey. From accidentally falling in love with table tennis to transforming sports organizations through creativity and innovation, Carlos believes that sports have the power to build communities, teach life values, and create positive change. I'd love to share his story of leadership, passion, and vision with you. What sparks your curiosity?
+                </div>
+            </div>
+        </div>
+        
+        <div class="suggested-questions">
+            <button class="suggestion-btn" onclick="sendSuggestion('Tell me about Carlos\\'s table tennis journey and what it taught him')">Table Tennis Story</button>
+            <button class="suggestion-btn" onclick="sendSuggestion('How does Carlos approach leadership and team building?')">Leadership Philosophy</button>
+            <button class="suggestion-btn" onclick="sendSuggestion('What creative innovations has Carlos brought to sports organizations?')">Innovation Impact</button>
+            <button class="suggestion-btn" onclick="sendSuggestion('Why is Carlos passionate about sports media and digital engagement?')">Sports Media Vision</button>
+        </div>
+        
+        <div class="typing-indicator" id="typingIndicator">
+            <span>Carlos's assistant is thinking</span>
+            <div class="typing-dots">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+        </div>
+        
+        <div class="connect-section">
+            <p class="connect-text">Would you like me to connect you with Carlos? I'm sure he'd be pleased to connect with you.</p>
+            <button class="connect-btn" onclick="connectWithCarlos()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2"/>
+                    <polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                Connect with Carlos
+            </button>
+        </div>
+        
+        <div class="chat-input-container">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Ask me about Carlos's vision, journey, or leadership approach..." maxlength="500">
+            <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 11L12 6L17 11M12 18V7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(90 12 12)"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const typingIndicator = document.getElementById('typingIndicator');
+
+        // Enhanced knowledge base with storytelling and specific achievements
+        const responses = {
+            // Table Tennis Journey & Personal Story
+            "table tennis journey": "Carlos's table tennis story perfectly captures who he is! A friend invited him to play, and Carlos thought it was an easy sport—that he was going to beat everyone. Instead, he lost every single game. But here's the magic: he had so much fun that he kept coming back. That's when Carlos discovered that sports aren't just about winning—they're about connection, growth, and community. Table tennis taught him humility, hard work, patience, and the competitive drive to fight for what he believes in. Now, as someone who's received so much from the sport, he's passionate about giving back and helping others discover these same transformative experiences.",
+
+            "sports journey": "Carlos's relationship with sports is deeply personal. What started as overconfidence ('I'll beat everyone at table tennis!') quickly became humility and genuine curiosity. Through countless hours of practice and competition, he learned that sports teach you life's most valuable lessons: how to handle both victory and defeat, how to work with others toward shared goals, and how to push through challenges. These lessons shaped his leadership philosophy and drive his passion for creating opportunities for others to experience the same growth he found through sport.",
+
+            "values": "Carlos's values come from two powerful sources: his family in Nicaragua, who instilled respect, love, honesty, hard work, and compassion, and his sports journey, which taught him humility, patience, and competitive drive. These aren't just words to Carlos—they're the foundation of how he leads teams, builds programs, and approaches every challenge. Whether he's managing staff, developing community programs, or innovating organizational processes, these values guide every decision.",
+
+            // Leadership Philosophy & Style
+            "leadership": "Carlos's leadership philosophy is beautifully simple: 'You need a village to achieve anything, and dreamwork is teamwork.' He's a people-development-centered leader who believes in assigning tasks with crystal-clear expectations while focusing on individual growth and potential. Carlos doesn't just manage people—he invests in them, helps them discover their strengths, and creates environments where everyone can contribute their best. His approach combines the strategic thinking of his engineering background with the community-building heart he's developed through sports.",
+
+            "teamwork": "For Carlos, teamwork isn't just collaboration—it's about creating a village where everyone belongs and contributes. His experience leading diverse teams, from 15+ staff members at Staples to volunteers and board members in sports organizations, has taught him that great teams happen when you combine clear expectations with genuine investment in people's growth. He believes every team member has unique potential, and his role is to help them discover and develop it while working toward shared goals.",
+
+            "management style": "Carlos manages with both heart and precision. He combines clear expectations and systematic approaches (thanks to his engineering background) with deep investment in people's individual growth. He's learned that the best results come when people feel valued, challenged, and supported. Whether it's providing regular feedback to maintain service quality or redesigning entire organizational processes, Carlos focuses on creating systems that empower people to do their best work.",
+
+            // Innovation & Creative Problem-Solving
+            "innovation": "Innovation is in Carlos's DNA! At Manitoba Table Tennis Association, he completely transformed how the organization operates—redesigning their website, implementing online forms and payments, introducing tournament software, and launching digital marketing campaigns. But innovation for Carlos isn't just about technology; it's about finding creative solutions that improve experiences for everyone involved. Whether it was creating air filters from burnt bagasse for his engineering thesis or building a digital marketing agency with his brothers, Carlos consistently finds creative ways to solve problems and improve processes.",
+
+            "creative solutions": "Carlos approaches every challenge with the question: 'How can we do this better?' At MTTA, instead of accepting outdated processes, he reimagined everything—from member registration to tournament management to community engagement. His engineering background gives him analytical skills, but his real strength is creative thinking that puts people first. He doesn't just implement solutions; he designs experiences that make people's lives easier and more enjoyable.",
+
+            "digital transformation": "Carlos has led digital transformation from the ground up. At MTTA, he modernized every aspect of operations: new website design, seamless online payment systems, professional tournament software, strategic digital marketing campaigns. But technology is never the end goal for Carlos—it's about creating better experiences for athletes, members, and communities. His approach to digital innovation always starts with understanding people's needs and then finding creative ways to meet them.",
+
+            // Professional Experience & Achievements
+            "professional experience": "Carlos brings an incredibly diverse skill set developed across multiple industries and roles. He's experienced customer service, marketing, leadership, safety, finance, web design, media relations, and sponsorship management. This breadth isn't accidental—it reflects his curiosity and drive to understand how organizations work at every level. As an entrepreneur, he co-founded a digital marketing agency serving Central American clients, demonstrating his ability to build businesses from scratch. Every role has contributed to his unique perspective on how to create positive change through creative leadership.",
+
+            "achievements": "Carlos's achievements reflect both business success and meaningful impact. He led his team to over $1 million in sales while maintaining exceptional customer satisfaction, graduated Cum Laude in Industrial Engineering, and has completely modernized MTTA's operations and community engagement. But what he's most proud of are the lasting changes he's created—stronger teams, more engaged communities, innovative solutions that continue to benefit others long after implementation.",
+
+            "entrepreneurship": "Carlos's entrepreneurial spirit shines through his work with his brothers, creating a digital marketing agency that served clients across Central America. This experience taught him how to build something from nothing, understand diverse market needs, and create solutions that deliver real value. That entrepreneurial mindset carries into every role—he doesn't just maintain status quo, he constantly looks for opportunities to innovate, improve, and create lasting positive change.",
+
+            // Academic Background & Technical Skills
+            "engineering": "Carlos's Industrial Engineering degree provides the analytical foundation for his creative problem-solving. His thesis project—creating air filters from burnt bagasse (sugar production waste)—perfectly exemplifies his approach: taking complex challenges and finding innovative, sustainable solutions. This technical background, combined with his people-focused leadership style, gives him a unique ability to optimize processes while keeping human impact at the center of every decision.",
+
+            "academic": "Carlos graduated Cum Laude with his Industrial Engineering degree, but more importantly, his academic work reflects his values-driven approach to problem-solving. His thesis on creating air filters from agricultural waste demonstrates his commitment to sustainable innovation and finding creative uses for overlooked resources. This same mindset drives his professional work—always looking for ways to create value from unexpected places.",
+
+            "skills": "Carlos offers a rare combination: technical engineering expertise, creative problem-solving, entrepreneurial experience, bilingual communication (Spanish/English), and deep understanding of community building. But his greatest skill is the ability to see potential where others see problems—whether it's transforming organizational processes, building engaged communities, or creating innovative solutions that serve multiple needs simultaneously.",
+
+            // Sports Media & Content Vision
+            "sports media": "Carlos understands that great sports media is about storytelling that creates emotional connections and builds communities. Through his work growing table tennis engagement, he's learned that authentic content comes from understanding both the sport and the people who love it. His bilingual abilities and cross-cultural experience position him perfectly for global sports organizations that need to connect with diverse audiences across different markets and platforms. He doesn't just create content—he creates experiences that inspire participation and build lasting community connections.",
+
+            "content creation": "For Carlos, content creation is mission-driven storytelling. Every piece should serve a purpose: connecting communities, celebrating achievements, inspiring participation, or driving positive change. His experience with digital marketing, combined with his deep understanding of sports communities, gives him unique insight into what resonates with audiences. Whether it's showcasing athlete journeys, building excitement around events, or creating educational content, Carlos approaches each piece with creativity and authentic passion.",
+
+            "social media": "Carlos brings both strategic thinking and authentic passion to social media. He understands that successful social media isn't just about posting content—it's about building genuine communities and creating moments that matter. His experience growing engagement for table tennis, combined with his bilingual abilities and multicultural perspective, makes him particularly effective at creating content that resonates across diverse audiences. He knows how to balance brand objectives with authentic storytelling that drives real engagement.",
+
+            // Passion for Positive Impact
+            "social impact": "Everything Carlos does is driven by a simple belief: sports have the power to transform lives and build stronger communities. This isn't just idealism—it's what he's experienced personally through table tennis and what he's seen in his work building programs and engaging diverse communities. Whether it's creating inclusive programs, using digital innovation to improve access, or building partnerships that expand opportunities, Carlos consistently asks: 'How can this create lasting positive change?'",
+
+            "community building": "Carlos has learned that strong communities don't happen by accident—they're built through intentional efforts to create belonging, celebrate diversity, and provide opportunities for growth. His work with MTTA demonstrates this: he's not just managing an organization, he's building a community where people feel valued, challenged, and connected. His approach combines systematic organization with genuine care for individual experiences, creating environments where communities naturally flourish.",
+
+            "mission driven": "Carlos is energized by work that has clear positive impact. Whether it's helping athletes reach their potential, building programs that bring communities together, or using creative solutions to solve meaningful problems, he's motivated by the opportunity to contribute to something larger than himself. This mission-driven approach infuses everything he does with authenticity and purpose that people can feel and connect with.",
+
+            // Future Vision & Goals
+            "future goals": "Carlos is pursuing his Master's in Digital Experience Innovation because he sees tremendous opportunity to combine his leadership experience with cutting-edge approaches to community engagement, content creation, and user experience design. He's excited about roles where he can help sports organizations not just reach more people, but create deeper, more meaningful connections that drive lasting positive impact. His vision is to be part of organizations that are transforming how sports connect with communities and inspire positive change.",
+
+            "vision": "Carlos envisions a future where sports organizations use creativity, innovation, and genuine community focus to create experiences that truly transform lives. He sees tremendous potential in digital platforms, immersive content, and personalized engagement strategies that meet people where they are and inspire them to get involved. His goal is to help organizations build not just larger audiences, but more engaged, diverse, and empowered communities.",
+
+            // Why Sports Organizations Should Care
+            "unique value": "Carlos brings something rare: the analytical skills of an engineer, the creative vision of an entrepreneur, the community-building experience of a sports leader, and the authentic passion of someone whose life has been transformed by sport. He doesn't just want a job in sports—he wants to be part of organizations that are using creativity and innovation to make sports more accessible, engaging, and impactful for communities around the world."
+        };
+
+        // Add event listeners
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            addMessage(message, 'user');
+            chatInput.value = '';
+            
+            showTyping();
+            setTimeout(() => {
+                hideTyping();
+                const response = generateResponse(message);
+                addMessage(response, 'bot');
+            }, 1500);
+        }
+
+        function sendSuggestion(suggestion) {
+            addMessage(suggestion, 'user');
+            showTyping();
+            setTimeout(() => {
+                hideTyping();
+                const response = generateResponse(suggestion);
+                addMessage(response, 'bot');
+            }, 1500);
+        }
+
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.innerHTML = `<div class="message-bubble">${text}</div>`;
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTyping() {
+            typingIndicator.style.display = 'flex';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function hideTyping() {
+            typingIndicator.style.display = 'none';
+        }
+
+        function generateResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            // Check for specific keywords and return appropriate responses
+            for (const [keyword, response] of Object.entries(responses)) {
+                if (lowerMessage.includes(keyword.toLowerCase())) {
+                    return response;
+                }
+            }
+
+            // Enhanced contextual responses
+            if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
+                return "Hello! It's wonderful to connect with you. Carlos's journey from overconfident table tennis beginner to innovative sports leader is filled with lessons about humility, creativity, and the power of community. Whether you're interested in his leadership philosophy, his approach to innovation, or his vision for sports media and community building, I'd love to share more about what drives him. What aspect of his story resonates with you?";
+            }
+            
+            if (lowerMessage.includes('contact') || lowerMessage.includes('reach') || lowerMessage.includes('connect')) {
+                return "Carlos would love to connect! You can reach him at table.tennis@sportmanitoba.ca or 204-590-5699. He's based in Winnipeg, Manitoba, Canada, and is always excited to discuss opportunities where creativity meets community impact. Whether it's sports media, organizational innovation, or building programs that make a difference, Carlos brings authentic passion and proven results to every conversation.";
+            }
+
+            if (lowerMessage.includes('why') && (lowerMessage.includes('hire') || lowerMessage.includes('choose') || lowerMessage.includes('perfect'))) {
+                return "Carlos brings something unique to every organization: he combines the analytical thinking of an engineer, the creative vision of an entrepreneur, the community-building expertise of a sports leader, and the authentic passion of someone whose life has been genuinely transformed by sport. He doesn't just execute strategies—he innovates solutions that create lasting positive impact. His track record shows he can deliver measurable results while building stronger, more engaged communities. Most importantly, he approaches every opportunity as a chance to give back to the sports that have given him so much.";
+            }
+
+            if (lowerMessage.includes('challenge') || lowerMessage.includes('problem') || lowerMessage.includes('difficult')) {
+                return "Carlos approaches challenges with what he calls 'creative optimism.' When he first started playing table tennis and lost every game, instead of getting discouraged, he got curious. That same mindset drives his professional approach—every challenge is an opportunity to learn, innovate, and create better solutions. Whether it's modernizing outdated organizational processes, building engagement in diverse communities, or finding creative ways to amplify sports' positive impact, Carlos consistently finds ways to turn obstacles into opportunities for meaningful improvement.";
+            }
+
+            // Default response with more personality
+            return "That's a fascinating question! Carlos's approach to everything—whether it's leadership, innovation, or community building—comes from his deep belief that sports have the power to transform lives and build stronger communities. His journey from engineering to entrepreneurship to sports leadership has given him unique perspectives on how creativity and systematic thinking can create lasting positive change. Could you tell me more specifically what you'd like to explore about his background, vision, or approach? I'd love to share the stories and insights that best match your interests!";
+        }
+
+        // Interactive features
+        document.addEventListener('DOMContentLoaded', function() {
+            chatInput.focus();
+        });
+
+        function connectWithCarlos() {
+            const subject = encodeURIComponent("Interest in connecting with Carlos Cuadra");
+            const body = encodeURIComponent(`Hi Carlos,
+
+I came across your portfolio website and was impressed by your background in sports leadership, innovation, and community building. I'd love to learn more about your experience and discuss potential opportunities.
+
+Looking forward to connecting with you.
+
+Best regards,`);
+            
+            window.location.href = `mailto:table.tennis@sportmanitoba.ca?subject=${subject}&body=${body}`;
+        }
+    </script>
+</body>
+</html>
